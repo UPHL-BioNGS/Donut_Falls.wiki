@@ -1,0 +1,20 @@
+- [Home](https://github.com/UPHL-BioNGS/Donut_Falls/wiki)
+- [Installation](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Installation)
+  - [Nextflow](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Installation#nextflow)
+  - [Docker](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Installation#docker)
+  - [Singularity/Apptainer](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Installation#singularityapptainer)
+- [Usage](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Usage)
+  - [Examples](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Usage#examples)
+
+- [Subworkflows](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Subworkflows)
+  - [Assembly](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Assembly)
+  - [Filter](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Filter)
+  - [hybrid](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/hybrid)
+  - [metrics](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/metrics)
+  - [polish](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/polish)
+  - [test](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/test)
+  - [Trycycler](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Trycycler)
+
+- [Workflow linking](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Linking)  
+
+- [FAQ](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/FAQ)
