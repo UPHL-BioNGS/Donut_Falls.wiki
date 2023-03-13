@@ -10,9 +10,9 @@
 - [Subworkflows](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Subworkflows)
   - [Filter](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Filter)
   - [Assembly](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Assembly)
+  - [Polishing](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/polish)
   - [Hybrid Assembly](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/hybrid)
   - [Metrics](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/metrics)
-  - [Polishing](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/polish)
   - [Test](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/test)
   - [Trycycler](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Trycycler)
 
