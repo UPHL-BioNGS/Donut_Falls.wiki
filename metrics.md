@@ -1,47 +1,29 @@
 # metrics subworkflow
 
+Quality metrics are at the core of any laboratory process. Donut Falls uses [gfastats](https://github.com/vgl-hub/gfastats), [nanoplot](https://github.com/wdecoster/NanoPlot), [busco](https://gitlab.com/ezlab/busco), and [multiqc](https://multiqc.info/) - although gfastats is included in the [assembly subworkflow](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Assembly) due to its capacity to detect circular sequences in gfa files. [Quast](http://bioinf.spbau.ru/quast) was not included due to its inclusion of [Grandeur](https://github.com/UPHL-BioNGS/Grandeur) - which we run our consensus fastas through for further analysis and serotyping.
 
-# filter subworkflow
+Nanoplot is run on each fastq file, but can also be run on the summary file created by Nanopore. The summary file can be read into Donut Falls with 'params.sequencing_summary'.
 
-Basecalled Nanopore sequencing reads can have varying levels of quality. As such, Nanopore fastq files are run through [porechop](https://github.com/rrwick/Porechop) to remove any remaining barcodes and adapter sequences and [filtlong](https://github.com/rrwick/Filtlong) to reduce the sample set to the highest subset of reads.
+Several tools are still in the process of being developed, so this is the subworkflow that is most likely to add tools in the future. If there is one that would be useful, please [submit an issue](https://github.com/UPHL-BioNGS/Donut_Falls/issues) in this repository.
 
 ```mermaid
 ---
 Donut Falls
 ---
 flowchart LR
+C[nanopore fastq files] --> D[nanoplot]
+E[nanopore summary file] --> D
 
-A[filtered fastq] --> B[assembly]
-B --> C[gfastats]
-C --> D[circlator]
-D --> E[consensus fasta]
+A[consensus fastas] --> B[busco]
+F[fastp log files] --> G[multiQC]
+B --> G
 ```
 
 Relevant parameters (params) and their default values
 ```
+params.sequencing_summary          = workflow.launchDir + "/*sequencing_summary*txt"
 params.busco_options               = ''
-params.circlator_options           = ''
-params.fastp_options               = ''
-params.filtlong_options            = '--min_length 1000 --keep_percent 95'
-params.flye_options                = ''
-params.gfastats_options            = ''
-params.masurca_options             = ''
-params.medaka_options              = ''
 params.multiqc_options             = ''
 params.nanoplot_summary_options    = ''
 params.nanoplot_options            = ''
-params.polca_options               = ''
-params.polypolish_options          = ''
-params.porechop_options            = ''
-params.quast_options               = ''
-params.rasusa_options              = '--frac 80'
-params.raven_options               = '--polishing-rounds 2'
-params.trycycler_subsample_options = ''
-params.trycycler_cluster_options   = ''
-params.trycycler_consensus_options = ''
-params.trycycler_dotplot_options   = ''
-params.trycycler_msa_options       = ''
-params.trycycler_partition_options = ''
-params.trycycler_reconcile_options = ''
-params.unicycler_options           = ''
 ```
