@@ -1,4 +1,4 @@
-# Welcome to the wiki for Donut falls!
+# Welcome to the wiki for Donut Falls!
 
 All "good" bioinformatic tools and workflows are attempting to solve a problem. The problem we ran into was that [nf-core's genomeassembler workflow](https://nf-co.re/genomeassembler) was not completed, yet, and we needed a simple workflow to assembly nanopore sequencing reads with and without corresponding Illumina reads for downstream analyses. This workflow is adequate for most of our day-to-day assembly needs, but we also needed a workflow that pulled together most of the steps of [Trycycler](https://github.com/rrwick/Trycycler).
 
