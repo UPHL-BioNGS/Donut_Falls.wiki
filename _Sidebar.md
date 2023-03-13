@@ -2,7 +2,7 @@
 - [Installation](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Installation)
   - [Nextflow](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Installation#nextflow)
   - [Docker](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Installation#docker)
-  - [Singularity/Apptainer](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Installation#singularityapptainer)
+  - [Singularity/Apptainer](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Installation#singularity)
 - [Usage](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Usage)
   - [Examples](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Usage#examples)
 
