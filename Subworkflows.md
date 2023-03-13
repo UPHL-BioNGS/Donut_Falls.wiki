@@ -1,6 +1,6 @@
 # Subworkflows
 
-Donut falls is divided into several sub-workflows
+Donut Falls is divided into several sub-workflows
 - [filter](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Filter)
 - [assembly](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Assembly)
 - [polish](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/polish)
