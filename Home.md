@@ -18,6 +18,8 @@ This wiki will cover the rationale and steps of this workflow.
 
 ## Basic diagram of the workflow and subworkflows
 
+More detailed subworkflow diagrams and corresponding parameter explanations can be found in the [subworkflow wiki pages](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Subworkflows).
+
 ### Nanopore-only workflow
 This Nanopore only workflow is the goal for nanopore sequencing, and has been a successful technique for multiple applications.
 
