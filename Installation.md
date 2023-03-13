@@ -58,7 +58,7 @@ sudo yum update -y && \
 ## Pulling the workflow with Nextflow (recommended)
 
 ```bash
-nextflow pull UPHL-BioNGS/Grandeur
+nextflow pull UPHL-BioNGS/Donut_Falls
 ```
 
 ## Cloning this repo
