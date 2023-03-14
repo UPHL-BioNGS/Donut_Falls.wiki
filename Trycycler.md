@@ -4,7 +4,14 @@ WARNING : [Trycycler](https://github.com/rrwick/Trycycler) is not an assembler. 
 
 Trycycler divides input fastq files and runs each subset through a variety of assemblers and then attempts to [reconcile](https://github.com/rrwick/Trycycler/wiki/Reconciling-contigs) differences in supposedly similar sequences. For a species of bacteria like _Salmonella enterica_ or _Escherichia coli_ with a genome that is roughly 5M bases, 'Trycycler subsample' generally requires over 10,000 reads. If the [subsample](https://github.com/rrwick/Trycycler/wiki/Generating-assemblies#subsampling-reads) step fails, fastq files are instead divided into subsets randomly with [rasusa](https://github.com/mbhall88/rasusa). 
 
+## Usage
+```
+nextflow run UPHL-BioNGS/Donut_Falls -profile singularity --assembler trycycler --remove remove.txt -resume
+```
+
 Trycycler will produce a beautiful genome sequence, but often needs manual input during [reconcile](https://github.com/rrwick/Trycycler/wiki/Reconciling-contigs). There are many ways to adjust the discrepancies observed, but the only one supported by Donut Falls is to remove problematic sequences from comparison. Please do not ignore errors on this step!
+
+Lastly, **-resume** is your friend!
 
 ## Removing problem sequences
 There is a an optional-until-required comma-delimited file specified by 'params.remove' with a specified format of sample, cluster, and name of sequence separated by commas. 
@@ -134,7 +141,7 @@ Tip: when you have fixed the problem you can continue the execution adding the o
 
 The sample with the large indel size is 1326935, the cluster is cluster_001, and the sequence associated with the error is D_1326935_raven_08_Utg658. To remove this sequence, a line consisting of '1326935,cluster_011,D_1326935_raven_08_Utg658' would be added to 'remove.txt'. There is also the option to increase the allowed indel size by adjusting params.trycycler_reconcile in a config file with something like `params.trycycler_reconcile = '--max_indel_size 1200'`.
 
-## Sample error: start and end were found in multiple places
+### Sample error: start and end were found in multiple places
 
 In this example, the start and end of one sequence were found in multiple places in the other sequences.
 
@@ -244,11 +251,17 @@ Tip: view the complete command output by changing to the process work dir and en
 ```
 </details>
 
+In this example, the sample is '1326933-2', the cluster is 'cluster_001', and the problematic sequence is 'E_1326933-2_miniasm_03_utg000001l'. To remove this sequence, a line consisting of '1326933-2,cluster_001,E_1326933-2_miniasm_03_utg000001l' would be added to 'remove.txt' and the workflow would be started again with `-resume`.
+
+### Sample error: length difference
+
+In this example, the length of the sequences are not similar enough.
+
 <details>
    <summary>The nextflow error</summary>
 
-
 ```
+
 Error executing process > 'trycycler:reconcile (1326933-2_cluster_002)'
 
 Caused by:
@@ -348,128 +361,54 @@ Work dir:
   /Volumes/IDGenomics_NAS/testing_DF/create_test_files/work/b8/12ea5639ea2fa7fb1a055483b51ae0
 
 Tip: you can replicate the issue by changing to the process work dir and entering the command `bash .command.run`
+
 ```
 </details>
 
-<details>
-   <summary>The nextflow error</summary>
+In this example, the sample is '1326933-2', the cluster is 'cluster_002', and the problematic sequence is 'L_1326933-2_flye_02_edge_3' because it is much smaller. To remove this sequence, a line consisting of '1326933-2,cluster_002,L_1326933-2_flye_02_edge_3' would be added to 'remove.txt' and the workflow would be started again with `-resume`.
 
+### remove file
+
+If the only problems were from the examples presented above, remove.txt would have the lines of
 ```
-Error executing process > 'trycycler:reconcile (1326563-2_cluster_001)'
-
-Caused by:
-  Process `trycycler:reconcile (1326563-2_cluster_001)` terminated with an error exit status (1)
-
-Command executed:
-
-  trycycler --version 
-  
-  if [ -f "remove.txt" ]
-  then
-    while read line
-    do
-      cluster=$(echo $line | cut -f 2 -d ,)
-      file=$(echo $line | cut -f 3 -d ,)
-      if [ -f "$cluster/1_contigs/$file.fasta" ] ; then mv $cluster/1_contigs/$file.fasta $cluster/1_contigs/$file.fasta_remove ; fi
-    done < <(grep ^1326563-2, remove.txt)
-  fi
-  
-  num_fasta=$(ls cluster_001/1_contigs/*.fasta | wc -l)
-  echo "There are $num_fasta in cluster_001 for 1326563-2"
-  if [ "$num_fasta" -ge "4" ]
-  then
-    trycycler reconcile          --reads 1326563-2_filtered.fastq.gz         --cluster_dir cluster_001         --threads 12
-  
-      ls
-  
-      ls cluster_001/2_all_seqs.fasta
-  else
-    echo "1326563-2 cluster cluster_001 only had $num_fasta fastas"
-    mv cluster_001 cluster_001_cluster_too_small
-  fi
-
-Command exit status:
-  1
-
-Command output:
-  Trycycler v0.5.3
-  There are 12 in cluster_001 for 1326563-2
-  1326563-2_filtered.fastq.gz
-  cluster_001
-  remove.txt
-
-Command error:
-        G_1326563-2_raven_12_Utg518 vs K_1326563-2_flye_02_edge_1...        99.96% identity, max indel = 344
-        G_1326563-2_raven_12_Utg518 vs L_1326563-2_flye_06_edge_1...        99.96% identity, max indel = 344
-  H_1326563-2_miniasm_03_utg000001c vs I_1326563-2_miniasm_11_utg000001c... 99.95% identity, max indel = 375
-  H_1326563-2_miniasm_03_utg000001c vs J_1326563-2_flye_10_edge_3...        99.83% identity, max indel = 28
-  H_1326563-2_miniasm_03_utg000001c vs K_1326563-2_flye_02_edge_1...        99.83% identity, max indel = 28
-  H_1326563-2_miniasm_03_utg000001c vs L_1326563-2_flye_06_edge_1...        99.83% identity, max indel = 28
-  I_1326563-2_miniasm_11_utg000001c vs J_1326563-2_flye_10_edge_3...        99.82% identity, max indel = 435
-  I_1326563-2_miniasm_11_utg000001c vs K_1326563-2_flye_02_edge_1...        99.82% identity, max indel = 435
-  I_1326563-2_miniasm_11_utg000001c vs L_1326563-2_flye_06_edge_1...        99.82% identity, max indel = 435
-         J_1326563-2_flye_10_edge_3 vs K_1326563-2_flye_02_edge_1...        100.00% identity, max indel = 8
-         J_1326563-2_flye_10_edge_3 vs L_1326563-2_flye_06_edge_1...        100.00% identity, max indel = 8
-         K_1326563-2_flye_02_edge_1 vs L_1326563-2_flye_06_edge_1...        100.00% identity, max indel = 1
-  
-  Pairwise identities:
-    A_1:                               [2m100.00%[0m   99.97%   99.99%   99.91%   99.99%   99.98%   99.96%   99.83%   99.82%   99.99%   99.99%   99.99%
-    B_1:                                99.97%  [2m100.00%[0m   99.97%   99.90%   99.97%   99.96%   99.95%   99.82%   99.80%   99.97%   99.97%   99.97%
-    C_1:                                99.99%   99.97%  [2m100.00%[0m   99.91%   99.99%   99.97%   99.96%   99.83%   99.82%   99.99%   99.99%   99.99%
-    D_1326563-2_raven_08_Utg524:        99.91%   99.90%   99.91%  [2m100.00%[0m   99.91%   99.90%   99.89%   99.75%   99.74%   99.91%   99.91%   99.91%
-    E_1326563-2_miniasm_07_utg000001c:  99.99%   99.97%   99.99%   99.91%  [2m100.00%[0m   99.98%   99.96%   99.83%   99.82%   99.99%   99.99%   99.99%
-    F_1326563-2_raven_04_Utg514:        99.98%   99.96%   99.97%   99.90%   99.98%  [2m100.00%[0m   99.95%   99.82%   99.80%   99.98%   99.98%   99.98%
-    G_1326563-2_raven_12_Utg518:        99.96%   99.95%   99.96%   99.89%   99.96%   99.95%  [2m100.00%[0m   99.80%   99.79%   99.96%   99.96%   99.96%
-    H_1326563-2_miniasm_03_utg000001c:  99.83%   99.82%   99.83%   99.75%   99.83%   99.82%   99.80%  [2m100.00%[0m   99.95%   99.83%   99.83%   99.83%
-    I_1326563-2_miniasm_11_utg000001c:  99.82%   99.80%   99.82%   99.74%   99.82%   99.80%   99.79%   99.95%  [2m100.00%[0m   99.82%   99.82%   99.82%
-    J_1326563-2_flye_10_edge_3:         99.99%   99.97%   99.99%   99.91%   99.99%   99.98%   99.96%   99.83%   99.82%  [2m100.00%[0m  100.00%  100.00%
-    K_1326563-2_flye_02_edge_1:         99.99%   99.97%   99.99%   99.91%   99.99%   99.98%   99.96%   99.83%   99.82%  100.00%  [2m100.00%[0m  100.00%
-    L_1326563-2_flye_06_edge_1:         99.99%   99.97%   99.99%   99.91%   99.99%   99.98%   99.96%   99.83%   99.82%  100.00%  100.00%  [2m100.00%[0m
-  
-  Maximum insertion/deletion sizes:
-    A_1:                               [2m   0[0m   192    15   215     7   234   344   515   852     8     3     3
-    B_1:                                192  [2m   0[0m   192   181   192   234   344   515   852   192   192   192
-    C_1:                                 15   192  [2m   0[0m   215    15   234   344   515   375    15    15    15
-    D_1326563-2_raven_08_Utg524:        215   181   215  [2m   0[0m   856   920  [31m1191[0m   771   852   973   863   967
-    E_1326563-2_miniasm_07_utg000001c:    7   192    15   856  [2m   0[0m   234   344   515   852     8     7     7
-    F_1326563-2_raven_04_Utg514:        234   234   234   920   234  [2m   0[0m   344   515   852   258   258   258
-    G_1326563-2_raven_12_Utg518:        344   344   344  [31m1191[0m   344   344  [2m   0[0m   515   852   344   344   344
-    H_1326563-2_miniasm_03_utg000001c:  515   515   515   771   515   515   515  [2m   0[0m   375    28    28    28
-    I_1326563-2_miniasm_11_utg000001c:  852   852   375   852   852   852   852   375  [2m   0[0m   435   435   435
-    J_1326563-2_flye_10_edge_3:           8   192    15   973     8   258   344    28   435  [2m   0[0m     8     8
-    K_1326563-2_flye_02_edge_1:           3   192    15   863     7   258   344    28   435     8  [2m   0[0m     1
-    L_1326563-2_flye_06_edge_1:           3   192    15   967     7   258   344    28   435     8     1  [2m   0[0m
-  
-  
-  Error: some pairwise indels are greater than the maximum allowed value of 1000.
-  Please remove offending sequences or raise the --max_indel_size threshold and
-  try again.
-  
-  1326563-2_filtered.fastq.gz
-  cluster_001
-  remove.txt
-  ls: cluster_001/2_all_seqs.fasta: No such file or directory
-
-Work dir:
-  /Volumes/IDGenomics_NAS/testing_DF/create_test_files/work/38/a870c24a2c1695d4d50d0a358acb34
-
-Tip: when you have fixed the problem you can continue the execution adding the option `-resume` to the run command line
+1326935,cluster_011,D_1326935_raven_08_Utg658
+1326933-2,cluster_001,E_1326933-2_miniasm_03_utg000001l
+1326933-2,cluster_002,L_1326933-2_flye_02_edge_3
 ```
-</details>
+
+The corresponding command line would then be something like the following (DO NOT FORGET TO use '-resume'!)
+```
+nextflow run UPHL-BioNGS/Donut_Falls -profile singularity --assembler trycycler --remove remove.txt -resume
+```
+
+## The Trycycler workflow
 
 ```mermaid
 ---
-Donut Falls
+Trycycler
 ---
 flowchart LR
 
-A[filtered fastq] --> B[assembly]
-B --> C[gfastats]
-C --> D[circlator]
-D --> E[consensus fasta]
+A[filtered fastq] --> B[subsample]
+B --> C[assemble with flye]
+B --> D[assemble with unicycler]
+B --> E[assemble with miniasm and minipolish]
+B --> F[assemble with raven]
+C --> G[cluster]
+D --> G[cluster]
+E --> G[cluster]
+F --> G[cluster]
+G --> H[reconcile]
+H -- remove sequences --> H
+H --> I[msa]
+I --> J[partician]
+A --> J
+J --> K[consensus]
+K --> L[combine fasta]
+L --> M[polish]
 ```
 
-Relevant parameters (params) and their default values
+## Relevant parameters (params) and their default values
 ```
 params.rasusa_options              = '--frac 80'
 params.trycycler_subsample_options = ''
