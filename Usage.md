@@ -98,6 +98,21 @@ nextflow run UPHL-BioNGS/Donut_Falls -c edit_me.config
 
 This master config file can also be found at [Donut_Falls/configs/donut_falls_template.config](https://github.com/UPHL-BioNGS/Donut_Falls/blob/main/configs/donut_falls_template.config).
 
+## Relevant parameters (params) including external files and directories and outputs
+```
+# input summary file from nanopore sequencing run
+params.sequencing_summary          = workflow.launchDir + "/*sequencing_summary*txt"
+# sample sheet with information about samples and their corresponding files
+params.sample_sheet                = ''
+# specifies which subworkflow to use
+params.assembler                   = 'flye' // or 'miniasm' or 'lr_unicycler' or 'raven' or 'unicycler' or 'masurca' or 'trycycler' 
+# where the results are saved
+params.outdir                      = 'donut_falls'
+# for Trycycler reconcile
+params.remove                      = 'remove.txt'
+# directory of nanopore fastq files for input
+params.reads                       = ''
+```
 
 ## Examples
 
@@ -131,7 +146,7 @@ nextflow run UPHL-BioNGS/Donut_Falls -c config.config
 ### Trycycler
 Trycycler is not an assembler, but is still designated by the 'assembler' parameter. Trycycler is a useful tool that reconciles generated consensus sequences from other assemblers, but has manual steps. Please see the [Trycycler subworkflow wiki page](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Trycycler) for more information.
 ```
-nextflow run UPHL-BioNGS/Donut_Falls -profile docker --sample_sheet SampleSheet.csv --assembler trycycler --remove outliers.txt
+nextflow run UPHL-BioNGS/Donut_Falls -profile docker --sample_sheet SampleSheet.csv --assembler trycycler --remove outliers.txt -resume
 ```
 
 
