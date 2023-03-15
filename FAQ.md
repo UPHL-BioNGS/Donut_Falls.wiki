@@ -64,7 +64,14 @@ params.flye_options = "--asm-coverage 50"
 params.flye_options = "--meta"
 ```
 
-## How were raven, flye, and miniasm chosen for this workflow?
+## Why does busco keep failing?
+This is likely due to one of two factors:
+1. busco cannot download its database in the environment that is running Donut Falls
+2. busco does not have a database for the organism that is being sequenced
+
+Both of these issues are known problems with Donut Falls, but there has not been a large demand to remedy them. Please [submit an issue](https://github.com/UPHL-BioNGS/Donut_Falls/issues) if effort should be put in this area.
+
+## How were raven, flye, and miniasm, etc chosen for this workflow?
 They perform _well_, their containers were easy to create, and they were all part of the [Trycycler walkthrough](https://github.com/rrwick/Trycycler/wiki/Clustering-contigs). 
 
 We did attempt adding [canu](https://github.com/marbl/canu), but the assembly took forever. 
