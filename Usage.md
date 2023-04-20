@@ -55,6 +55,19 @@ sample1,sample1.fastq.gz,sample1_R1.fastq.gz,sample1_R2.fastq.gz
 sample2,sample2.fastq.gz,,
 ```
 
+## Recommended parameters to adjust
+The default workflow _should_ run just fine, but there are some parameters that would improve performance.
+
+- params.medaka_options (default is '')
+  - Medaka performs best when given what kind of model basecaller used. It generally has the format of `{pore}_{device}_{caller variant}_{caller version}` and specified with `-m`.
+  - Example for data from MinION R9.4.1 flowclells using the fast Guppy basecaller version 3.0.3: `params.medaka_options = '-m r941_min_fast_g303'`
+- params.filtlong_options (default is '--min_length 1000 --keep_percent 95')
+  - Too much coverage can actually harm assembly, so it is better to subsample reads to 50-100X coverage.
+  - Example for E. coli with an estimate genome size of 5M, the desired number of bases is about 250M: `params.filtlong_options = --target_bases 250000000`
+- params.remove (default is remove.txt)
+  - This is only used with Trycycler. This csv file specifies with sequences to remove from a cluster during the reconcile step. The format of this file is 'sample,cluster,sequence-to-remove.fasta'.
+  - Example : `params.remove = remove.csv`
+
 ## Switching assemblers
 There are currently several options available for Donut falls that are specified by 'params.assembler'.
 
