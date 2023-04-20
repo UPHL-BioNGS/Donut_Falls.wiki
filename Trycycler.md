@@ -14,9 +14,9 @@ Trycycler will produce a beautiful genome sequence, but often needs manual input
 Lastly, **-resume** is your friend!
 
 ## Removing problem sequences
-There is a an optional-until-required comma-delimited file specified by 'params.remove' with a specified format of sample, cluster, and name of sequence separated by commas. 
+Although it is recommended to evaluate all clusters with at least 4 sequences, the default for Donut_Falls is 6. This can be adjusted with 'params.trycycler_min_fasta'. All clusters with fewer sequences with this value will be ignores. There is a an optional-until-required comma-delimited file specified by 'params.remove' with a specified format of sample, cluster, and name of sequence separated by commas. 
 
-Below are some sample errors and the values that would be in the 'remove' file that will be named 'remove.csv'. Trycycler warnings via the command line are colored for clarity, but those font changes are harder to read when a terminal does not support those font embellishments or in nextflow tower error reports (which is where these were copied and pasted from). 
+Trycycler warnings via the command line are colored for clarity, but those font changes are harder to read when a terminal does not support those font embellishments or in nextflow tower error reports (which is where these were copied and pasted from). Below are some sample errors from Trycycler version v0.5.3 with the suggested values that would be in the 'remove' file, 'remove.csv'. Although Trycycler has updated and errors may shift, the basic format of these errors remains the same. 
 
 All nextflow errors follow a similar format:
 - Cause summary
@@ -415,7 +415,7 @@ params.trycycler_subsample_options = ''
 params.trycycler_cluster_options   = ''
 params.trycycler_consensus_options = ''
 params.trycycler_dotplot_options   = ''
-params.trycycler_min_fasta.        = 6
+params.trycycler_min_fasta         = 6
 params.trycycler_msa_options       = ''
 params.trycycler_partition_options = ''
 params.trycycler_reconcile_options = ''
