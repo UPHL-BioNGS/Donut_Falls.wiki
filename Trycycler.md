@@ -415,6 +415,7 @@ params.trycycler_subsample_options = ''
 params.trycycler_cluster_options   = ''
 params.trycycler_consensus_options = ''
 params.trycycler_dotplot_options   = ''
+params.trycycler_min_fasta.        = 6
 params.trycycler_msa_options       = ''
 params.trycycler_partition_options = ''
 params.trycycler_reconcile_options = ''
