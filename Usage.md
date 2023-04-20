@@ -17,6 +17,8 @@ E --> F[Donut Falls]
 F --> G[analysis]
 ```
 
+Final results are placed in the value of `params.outdir` (default = donut_falls), which can be adjusted on the command line or in an input file.
+
 ## Prepare input files
 Fastq files are in the inputs for Donut Falls. Nanopore fastq files are required, and Illumina fastq files are optional (unless specifying hybrid assembly). Donut Falls should also work on fastq files downloaded from the SRA (see [Test](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/test) for more information).
 
@@ -64,7 +66,7 @@ _De novo_ assembly of nanopore reads (with or without polishing):
 
 Hybrid assembly (requires Illumina reads)
 - [unicycler](https://github.com/rrwick/Unicycler)
-- [masurca](https://github.com/alekseyzimin/masurca)
+- [masurca](https://github.com/alekseyzimin/masurca)* currently in development
 
 ## Choosing a profile
 Donut Falls has two profiles for "easy" command line container management.
@@ -115,6 +117,12 @@ params.reads                       = ''
 ```
 
 ## Examples
+
+
+### Running a test profile (there are several: test, test1, test2, etc )
+```
+nextflow run UPHL-BioNGS/Donut_Falls -profile singularity,test
+```
 
 ### Defaut usage : flye assembly with fastq files in the directory 'reads'
 ```
