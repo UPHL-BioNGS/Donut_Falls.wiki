@@ -13,6 +13,41 @@ A[Downloads fastq file] --> B[Runs through Donut Falls]
 
 Most of the tests use the `subset15000.fq.gz` from nf-core's [test-datasets](https://github.com/nf-core/test-datasets) repository. Trycycler uses the [Great Dataset](https://github.com/rrwick/Trycycler/wiki/Demo-datasets) from Trycycler's wiki
 
+## Tutorial
+
+- Step 1. Get the relevant file
+```
+wget -q https://bridges.monash.edu/ndownloader/files/23754659 -O great_dataset.tar.gz
+    tar -xvf great_dataset.tar.gz
+```
+
+There should now be a file called `reads.fastq.gz` in your current directory.
+
+- Step 2. Move the file into a directory
+```
+mkdir tutorial
+mv reads.fastq.gz tutorial/.
+```
+
+- Step 3. Run the workflow with default parameters
+```
+nextflow run UPHL-BioNGS/Donut_Falls -profile singularity --reads tutorial --outdir donut_falls_tutorial
+```
+
+- Step 4. Wait until completed
+
+
+Final results will be in X
+
+- Step 5. Test other parameters 
+
+This dataset is generally good enough to test other parameters. Try adjusting the assembler.
+```
+nextflow run UPHL-BioNGS/Donut_Falls -profile singularity --reads tutorial --outdir donut_falls_tutorial --assembler raven
+```
+ 
+ 
+
 Relevant parameters (params) and their default values
 ```
 # set 'params.test_wf = true' to run tests
