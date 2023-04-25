@@ -21,9 +21,8 @@ flowchart TB
     end
     subgraph With Illumina polishing
     F[illumina fastq] --> B
-    D --> G[polypolish]
+    D --> G[additional polishing]
     F --> G
-    G --> H[polca]
     end
 
     subgraph Hybrid assembly
