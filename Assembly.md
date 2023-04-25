@@ -16,6 +16,7 @@ flowchart LR
 
 A[filtered fastq] --> B[assembly]
 B --> C[gfastats]
+B --> F[Bandage]
 C --> D[circlator]
 D --> E[consensus fasta]
 ```
@@ -23,6 +24,7 @@ D --> E[consensus fasta]
 Relevant parameters (params) and their default values
 ```
 params.assembler          = 'flye' // or 'raven' or 'miniasm' or 'lr_unicycler' or 'dragonflye'
+params.bandage_options    = ''
 params.circlator_options  = ''
 params.dragonflye_options = ''
 params.flye_options       = ''
