@@ -22,10 +22,11 @@ D --> E[consensus fasta]
 
 Relevant parameters (params) and their default values
 ```
-params.assembler         = 'flye' // or 'raven' or 'miniasm' or 'lr_unicycler'
-params.circlator_options = ''
-params.flye_options      = ''
-params.gfastats_options  = ''
-params.raven_options     = '--polishing-rounds 2'
-params.unicycler_options = ''
+params.assembler          = 'flye' // or 'raven' or 'miniasm' or 'lr_unicycler' or 'dragonflye'
+params.circlator_options  = ''
+params.dragonflye_options = ''
+params.flye_options       = ''
+params.gfastats_options   = ''
+params.raven_options      = '--polishing-rounds 2'
+params.unicycler_options  = ''
 ```
