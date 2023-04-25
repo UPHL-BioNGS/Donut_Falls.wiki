@@ -17,11 +17,13 @@ flowchart LR
 A[nanopore fastq] --> B[hybrid assembly]
 C[illumina fastq] --> B
 B --> E[consensus fasta]
+B --> F[Bandage]
 ```
 
 Relevant parameters (params) and their default values
 ```
 params.assembler                   = 'unicycler' // or 'masurca'
+params.bandage_options             = ''
 params.masurca_options             = ''
 params.unicycler_options           = ''
 ```
