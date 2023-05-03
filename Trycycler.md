@@ -401,7 +401,7 @@ F --> G[cluster]
 G --> H[reconcile]
 H -- remove sequences --> H
 H --> I[msa]
-I --> J[partician]
+I --> J[partition]
 A --> J
 J --> K[consensus]
 K --> L[combine fasta]
