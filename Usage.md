@@ -79,7 +79,6 @@ _De novo_ assembly of nanopore reads (with or without polishing):
 
 Hybrid assembly (requires Illumina reads)
 - [unicycler](https://github.com/rrwick/Unicycler)
-- [masurca](https://github.com/alekseyzimin/masurca)* currently in development
 
 ## Choosing a profile
 Donut Falls has two profiles for "easy" command line container management.
@@ -120,7 +119,7 @@ params.sequencing_summary          = workflow.launchDir + "/*sequencing_summary*
 # sample sheet with information about samples and their corresponding files
 params.sample_sheet                = ''
 # specifies which subworkflow to use
-params.assembler                   = 'flye' // or 'miniasm' or 'lr_unicycler' or 'raven' or 'unicycler' or 'masurca' or 'trycycler' 
+params.assembler                   = 'flye' // or 'miniasm' or 'lr_unicycler' or 'raven' or 'unicycler' or 'trycycler' 
 # where the results are saved
 params.outdir                      = 'donut_falls'
 # for Trycycler reconcile
