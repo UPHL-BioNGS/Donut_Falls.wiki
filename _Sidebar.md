@@ -17,6 +17,4 @@
   - [Test](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/test)
   - [Trycycler](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Trycycler)
 
-- [Workflow linking](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Linking)  
-
 - [FAQ](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/FAQ)
