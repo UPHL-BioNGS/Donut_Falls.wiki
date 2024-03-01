@@ -75,5 +75,5 @@ git pull
 
 Nextflow can then run this workflow from the cloned repository.
 ```bash
-nextflow run <path to cloned repo>/Donut_Falls -profile singularity --reads <directory of reads>
+nextflow run <path to cloned repo>/Donut_Falls -profile singularity --sample_sheet <path to sample sheet>
 ```
