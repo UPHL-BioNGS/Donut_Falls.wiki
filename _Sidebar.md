@@ -1,4 +1,5 @@
 - [Home](https://github.com/UPHL-BioNGS/Donut_Falls/wiki)
+  - [Workflow DAG](https://github.com/UPHL-BioNGS/Donut_Falls/wiki#basic-diagram-of-the-workflow-and-subworkflows)
 - [Installation](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Installation)
   - [Nextflow](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Installation#nextflow)
   - [Docker](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Installation#docker)
@@ -7,14 +8,5 @@
   - [Config files](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Usage#using-a-config-file)
   - [Recommended parameters to adjust](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Usage#recommended-parameters-to-adjust)
   - [Examples](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Usage#examples)
-
-- [Subworkflows](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Subworkflows)
-  - [Filter](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Filter)
-  - [Assembly](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Assembly)
-  - [Polishing](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/polish)
-  - [Hybrid Assembly](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/hybrid)
-  - [Metrics](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/metrics)
-  - [Test](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/test)
-  - [Trycycler](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Trycycler)
-
+  - [As a subworkflow](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Linking)
 - [FAQ](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/FAQ)
