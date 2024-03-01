@@ -9,4 +9,5 @@
   - [Recommended parameters to adjust](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Usage#recommended-parameters-to-adjust)
   - [Examples](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Usage#examples)
   - [As a subworkflow](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Linking)
+  - [Tutorial](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/test)
 - [FAQ](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/FAQ)
