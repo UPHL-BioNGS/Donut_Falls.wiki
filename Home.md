@@ -3,6 +3,7 @@
 All "good" bioinformatic tools and workflows are attempting to solve a problem. The problem we ran into we could not find a completed workflow on [nf-core](), and we needed a simple workflow to assembly nanopore sequencing reads with and without corresponding Illumina reads for downstream analyses.
 
 Notable goals:
+- works for R10.4 and above flow cells
 - portability for easy incorporation into other workflows
 - assembly of nanopore reads with and without polishing
 - assembly with unicycler
