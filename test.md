@@ -29,27 +29,33 @@ mkdir tutorial
 mv reads.fastq.gz tutorial/.
 ```
 
-- Step 3. Run the workflow with default parameters
+- Step 3. Create sample sheet
 ```
-nextflow run UPHL-BioNGS/Donut_Falls -profile singularity --reads tutorial --outdir donut_falls_tutorial
+echo "sample,fastq" > sample_sheet.csv
+echo "test,tutorial/reads.fastq.gz" >> sample_sheet.csv
 ```
 
-- Step 4. Wait until completed
+- Step 4. Run the workflow with default parameters
+```
+nextflow run UPHL-BioNGS/Donut_Falls -profile singularity --sample_sheet sample_sheet.csv --outdir donut_falls_tutorial
+```
+
+- Step 5. Wait until completed
 
 
-Final results will be in X
+Final results will be in donut_falls_tutorial
 
-- Step 5. Test other parameters 
+- Step 6. Test other parameters 
 
 This dataset is generally good enough to test other parameters. Try adjusting the assembler.
 ```
-nextflow run UPHL-BioNGS/Donut_Falls -profile singularity --reads tutorial --outdir donut_falls_tutorial --assembler raven
+nextflow run UPHL-BioNGS/Donut_Falls -profile singularity --sample_sheet sample_sheet.csv --outdir donut_falls_tutorial_raven --assembler raven
 ```
- 
- 
 
-Relevant parameters (params) and their default values
+
+## Test profile
+
+There is also a test profile that can be run
 ```
-# set 'params.test_wf = true' to run tests
-params.test_wf = false
+nextflow run UPHL-BioNGS/Donut_Falls -profile singularity,test --outdir testing
 ```
