@@ -1,6 +1,6 @@
 # test subworkflow
 
-Tests are annoying to develop, but really useful once they have been. As such, the are a couple of options for testing.
+Tests are annoying to develop, but really useful once they have been.
 
 ```mermaid
 ---
@@ -11,7 +11,7 @@ flowchart LR
 A[Downloads fastq file] --> B[Runs through Donut Falls]
 ```
 
-Most of the tests use the `subset15000.fq.gz` from nf-core's [test-datasets](https://github.com/nf-core/test-datasets) repository. Trycycler uses the [Great Dataset](https://github.com/rrwick/Trycycler/wiki/Demo-datasets) from Trycycler's wiki
+Most of the tests use the `subset15000.fq.gz` from nf-core's [test-datasets](https://github.com/nf-core/test-datasets) repository.
 
 ## Tutorial
 
