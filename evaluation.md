@@ -2,15 +2,15 @@
 
 There are several processes in Donut Falls meant to provide insight on the quality of the input files and resultant assemblies.
 
-- [Bandage]()
-- [Busco]()
-- [CirculoCov]()
-- [Dnaapler]()
-- [fastp/fastplong]()
-- [flye]()
-- [gfastats]()
-- [Mash]()
-- [SeqKit]()
+- [Bandage](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/evaluation#bandage)
+- [Busco](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/evaluation#busco)
+- [CirculoCov](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/evaluation#circulocov)
+- [Dnaapler](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/evaluation#dnaapler)
+- [fastp/fastplong](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/evaluation#fastpfastplong)
+- [flye](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/evaluation#flye)
+- [gfastats](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/evaluation#gfastats)
+- [Mash](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/evaluation#mash)
+- [SeqKit](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/evaluation#seqkit)
 
 
 ```mermaid
@@ -204,6 +204,17 @@ These results are found in `${params.outdir}/${sample}/seqkit` and the donut fal
 
 ### Good
 
+```
+sample	file	format	type	num_seqs	sum_len	min_len	avg_len	max_len	Q1	Q2	Q3	sum_gap	N50	N50_num	Q20(%)	Q30(%)	AvgQual	GC(%)	sum_n
+1865001	1865001.fastq.gz	FASTQ	DNA	188676	1472497774	1000	7804.4	100240	3524.0	5921.0	10449.0	0	10824	14854	87.09	75.61	17.82	38.50	0
+1865001	1865001-UT-M03999-230501_rmphix_R1.fastq.gz	FASTQ	DNA	344368	82803348	35	240.5	251	250.0	251.0	251.0	0	251	1	96.71	95.36	28.71	38.38	8015
+1865001	1865001-UT-M03999-230501_rmphix_R2.fastq.gz	FASTQ	DNA	344368	82846002	35	240.6	251	250.0	251.0	251.0	0	251	1	88.28	84.52	23.86	38.46	8015
+```
+
+As an unofficial threshold, we recommend reads with an average length (avg_len) > 5,000 and to have over 150X coverage so that the workflow (especially rasusa) can be rerun when isolates do not fully assemble.
+
 ### Not-as-good
 
+Shorter `avg_len` and `max_len` values.
 
+Nanopore sequencing has increased in quality, and it may be best to question isolates with `AvgQual` scores < 15.
