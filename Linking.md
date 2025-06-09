@@ -34,7 +34,15 @@ If there are no Illumina files, set the Illumina channel to empty (ch_illumina_i
 ## Emit channels
 If you need additional channels, please [submit an issue](https://github.com/UPHL-BioNGS/Donut_Falls/issues)
 
-- fasta : tuple (meta, fasta files from each stage of assembly)
+- `gfa` : tuple (meta, fga files)
+- `consensus` : tuple (meta, fasta files from each stage of assembly)
+- `reoriented` : tuple (meta, fasta files from after reorientation, but before polishing)
+- `clair3_polished` : tuple (meta, fasta files from after clair3 polishing)
+- `polypolished` : tuple (meta, fasta files from after polypolish polishing)
+- `pypolca_polished` : tuple (meta, fasta files from pypolca polishing (final stage))
+- `unicycler` : tuple (meta, fasta files from unicycler assembly (final stage)
+- `versions` : standard verisons channel
+
 
 ## Basic usage
 Below is a pseudo code example of how to to include Donut Falls in another Nextflow workflow
