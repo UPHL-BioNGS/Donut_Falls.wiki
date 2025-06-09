@@ -14,11 +14,13 @@ There are several assemblers included in Donut Falls
 ---
 Donut Falls
 ---
-flowchart LR
+flowchart TD
 
 A[filtered fastq] --> B[assembly with flye or raven]
 B --> C[gfastats]
-C --> D[dnaapler]
+C --> F[gfa_to_fasta]
+F --> G[seqkit sort to order fasta]
+G --> D[dnaapler]
 D --> E[consensus fasta]
 ```
 
