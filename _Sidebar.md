@@ -1,5 +1,5 @@
 - [Home](https://github.com/UPHL-BioNGS/Donut_Falls/wiki)
-  - [Workflow DAG](https://github.com/UPHL-BioNGS/Donut_Falls/wiki#basic-diagram-of-the-workflow-and-subworkflows)
+  - [Workflow DAG](https://github.com/UPHL-BioNGS/Donut_Falls/wiki#basic-diagram-of-the-workflow)
 - [Installation](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Installation)
   - [Nextflow](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Installation#nextflow)
   - [Docker](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Installation#docker)
