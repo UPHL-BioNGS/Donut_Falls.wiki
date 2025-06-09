@@ -1,8 +1,10 @@
 # test subworkflow
 
-Below are some steps to get going with this workflow.
+The test subworkflow downloads some reads from zenodo to use in the workflow. 
 
 ## Tutorial
+
+This suboworkflow, thereby, can also be used for a tutorial
 
 ### Step 1. Get the relevant file
 
