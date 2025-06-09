@@ -1,0 +1,2 @@
+ - filtering with fastplong (for Nanopore reads) and fastp (for Illumina reads)
+ - subsampling to 150X depth with Rasusa (there are ways to adjust this in the config file)
