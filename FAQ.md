@@ -8,6 +8,27 @@
 
 Be sure to include the command used, what config file was used, and what the **nextflow** error was. 
 
+## What can I do if my reads don't assemble?
+
+Please look at the [metrics of the workflow](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/evaluation#evaluating-results) to evaluate next steps.
+
+- If there is sufficient coverage (i.e. > 150X coverage), simply attempt the workflow again. Rasusa will subsample reads to 150X coverage in the workflow, and will likely choose a different subset of reads that will not include the problematic ones of the first attempt. 
+  - Additionally, rasusa can be run outside of the workflow and used as input if there is a desire to put multiple subsampled reads through the workflow.
+
+- Adjust fastplong to increase stringency of nanopore. Both the phred and length can be filtered in a config file.
+
+```
+process {
+    withName: fastplong {
+        ext.args = "--qualified_quality_phred 15 --length_required 5000"
+    }
+}
+```
+
+- There are methods on how to bioinformatically decontaminate samples, but we recommend re-isolating samples and re-sequencing them.
+
+- We recommend re-sequencing if there are too few reads.
+
 ## Do you have some recommended light reading for assembly rationale?
 
 Dr. Wick has a wonderful tutorial available at https://github.com/rrwick/Perfect-bacterial-genome-tutorial
