@@ -6,7 +6,7 @@
   - [Singularity/Apptainer](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Installation#singularity)
 - [Usage](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Usage)
   - [Config files](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Usage#using-a-config-file)
-  - [Recommended parameters to adjust](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Usage#recommended-parameters-to-adjust)
+  - [Recommended adjustments](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Usage#recommended-extargs-to-adjust)
   - [Examples](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Usage#examples)
   - [As a subworkflow](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Linking)
   - [Tutorial](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/test)
