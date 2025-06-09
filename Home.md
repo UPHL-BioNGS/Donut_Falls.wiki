@@ -77,20 +77,12 @@ style S1 stroke-width:4px
 %% mermaid help : https://mermaid.js.org/syntax/flowchart.html
 ```
 
+## Workflow steps
 
-## Quality Metrics
+Donut Falls is meant to be a simple workflow, it really is.
 
-Donut Falls is meant to be a simple workflow, so there are not a lot of extra tools outside of polishing an assembly. There are some tools that are used to assess the quality of an assembly. These metrics are discussed [elsewhere](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/evaluation#evaluating-results) in this wiki.
-
-```mermaid
-flowchart TD
-
-B[gfa files] --> E[bandage for assembly visualization]
-C[input fastq files] --> F[seqkit for stats]
-A --> G[circulocov for coverage information]
-A[assembly fasta files] --> D[busco]
-C --> G
-E --> T[multiqc report]
-D --> T
-
-```
+The basic steps are
+ - [preparing input files](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Preparation)
+ - [assembly](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Assembly)
+ - [polishing Nanopore assemblies](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/polish)
+ - [obtaining basic metrics](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/evaluation)
