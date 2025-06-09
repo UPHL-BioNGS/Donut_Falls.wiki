@@ -22,6 +22,8 @@ C --> D[dnaapler]
 D --> E[consensus fasta]
 ```
 
+Of note, there is a custom `gfa_to_fasta` process that converts gfa files into fasta files for following steps as opposed to generated fasta files due to how different assemblers function. This is likely due to legacy reasons when the goal was to allow the use of any long-read assembler.
+
 ## Hybrid Assembly with Unicycler
 
 - [Unicycler](https://github.com/rrwick/Unicycler) (params.assembler = 'unicycler')
