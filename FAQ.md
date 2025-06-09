@@ -12,7 +12,7 @@ Be sure to include the command used, what config file was used, and what the **n
 
 Please look at the [metrics of the workflow](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/evaluation#evaluating-results) to evaluate next steps.
 
-- If there is sufficient coverage (i.e. > 150X coverage), simply attempt the workflow again. Rasusa will subsample reads to 150X coverage in the workflow, and will likely choose a different subset of reads that will not include the problematic ones of the first attempt. 
+- If there is sufficient coverage (i.e. > 150X coverage), simply attempt the workflow again. Rasusa will subsample reads to 150X coverage in the workflow, and will likely choose a different subset of reads that may not include the problematic ones of the first attempt. 
   - Additionally, rasusa can be run outside of the workflow and used as input if there is a desire to put multiple subsampled reads through the workflow.
 
 - Adjust fastplong to increase stringency of nanopore. Both the phred and length can be filtered in a config file.
@@ -139,3 +139,7 @@ guppy_barcoder -i <input fastq path> -s <save path> --barcode_kits <kit name>
 ```
 
 Linking a nextflow workflow to Donut Falls is discussed in a [separate wiki page](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/Linking) if there is a desire to create a nextflow basecalling workflow that uses Donut Falls for assembly.
+
+## What if my samples are metagenomic and not isolates?
+
+You do not want to use this worklow. Can we recommend [NF-core's MAG](https://nf-co.re/mag), [BugSeq](https://bugseq.com/), or [Bactopia](https://bactopia.github.io/latest/)?
