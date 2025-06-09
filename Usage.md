@@ -1,8 +1,9 @@
 # Usage
 
+```bash
+nextflow run UPHL-BioNGS/Donut_Falls -profile docker --sample_sheet <path to sample sheet>
 ```
-nextflow run UPHL-BioNGS/Donut_Falls -profile singularity --sample_sheet <path to sample sheet>
-```
+
 There are many steps into getting an assembled bacterial genome. Donut Falls supports Nanopore sequencing of isolates with and without corresponding Illumina fastq files. For metagenomic samples, we recommend [NF-core's MAG](https://nf-co.re/mag) or other workflows. Our typical use-case is sequencing isolates on a [GridIon](https://nanoporetech.com/products/gridion) and using [MinKnow](https://nanoporetech.com/about-us/news/introducing-new-minknow-app) for basecalling and fastq.gz file generation. 
 
 ```mermaid
@@ -21,7 +22,7 @@ Final results are placed in the value of `params.outdir` (default = 'donut_falls
 
 ## Prepare input files
 
-There was an attempt made to match Illumina reads to Nanopore reads in a variety of different ways, but we decided it was too difficult to maintain. Thus, a sample sheet that matches Nanopore reads with Illumina reads can be used as input.
+There was an attempt made to match Illumina reads to Nanopore reads in a variety of different ways, but we decided it was too difficult to maintain. Thus, a sample sheet that matches Nanopore reads with Illumina reads is used as input.
 
 The sample file has two required columns and two optional columns
 - 'sample' designate the name used for the isolate that was sequenced 
@@ -48,7 +49,7 @@ sample2,sample2.fastq.gz,,
 ```
 
 ## Recommended ext.args to adjust
-The default workflow _should_ run just fine, but there are some parameters that would improve performance. Donut Falls, due to its portability, does not have many input parameters - because those would need to be inherited from the larger workflow that it was part of. Instead, ext.args can be adjusted with a config file. Admittedly, this does make customization more difficult. Sorry.
+The default workflow _should_ run just fine, but there are some parameters that would improve performance. Donut Falls, due to its portability, does not have many input parameters - because those would need to be inherited from the larger workflow that it was part of. Instead, ext.args can be adjusted with a config file. Admittedly, this does make customization more difficult. Apologies.
 
 WARNING : Changing ext.args via config files will change those values for every sample in the workflow. If you have samples that need different values, they need to be run separately.
 
@@ -65,19 +66,6 @@ process {
 }
 ```
 
-### medaka
-
-Medaka performs best when given what kind of model basecaller used. It generally has the format of `{pore}_{device}_{caller variant}_{caller version}` and specified with `-m`.
-  - Example for data from MinION R9.4.1 flowclells using the fast Guppy basecaller version 3.0.3: `'-m r941_min_fast_g303'`
-
-```
-process {
-    withName: medaka {
-        ext.args = "-m r941_min_fast_g303"
-    }
-}
-```
-
 ## Switching assemblers
 There are currently several options available for Donut falls that are specified by 'params.assembler'.
 
@@ -88,17 +76,17 @@ _De novo_ assembly of nanopore reads (with or without polishing):
 Hybrid assembly (requires Illumina reads)
 - [unicycler](https://github.com/rrwick/Unicycler)
 
-Assembler only have to be listed once.
+Assembler only has to be listed once.
 
 ## Choosing a profile
 Donut Falls has two profiles for "easy" command line container management.
 
-- docker : uses Docker to manage containers in the workflow
+- `docker` : uses Docker to manage containers in the workflow
 ```
 docker.enabled = true
 docker.runOptions = "-u \$(id -u):\$(id -g)"
 ```
-- singularity : uses Singularity to manage containers in the workflow
+- `singularity` : uses Singularity to manage containers in the workflow
 ```
 singularity.enabled = true
 singularity.autoMounts = true
@@ -124,8 +112,6 @@ This master config file can also be found at [Donut_Falls/configs/donut_falls_te
 
 ## Relevant parameters (params) including external files and directories and outputs
 ```
-# optional: input summary file from nanopore sequencing run
-params.sequencing_summary          = '' 
 # sample sheet with information about samples and their corresponding files
 params.sample_sheet                = ''
 # specifies which subworkflow to use (default = 'flye')
