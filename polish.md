@@ -21,7 +21,7 @@ Hybrid assembly does not use the polishing subworkflow.
 ---
 Donut Falls
 ---
-flowchart LR
+flowchart TD
 
 A[assembled genome] --> B[circulocov for minimap2 assembly]
 B --> C[clair3]
