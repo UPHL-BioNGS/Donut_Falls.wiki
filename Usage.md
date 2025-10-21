@@ -71,6 +71,7 @@ There are currently several options available for Donut falls that are specified
 
 _De novo_ assembly of nanopore reads (with or without polishing):
 - [flye](https://github.com/fenderglass/Flye) (default)
+- [myloasm](https://github.com/bluenote-1577/myloasm)
 - [raven](https://github.com/lbcb-sci/raven)
 
 Hybrid assembly (requires Illumina reads)
@@ -151,7 +152,6 @@ The config file
 docker.enabled = true
 docker.runOptions = "-u \$(id -u):\$(id -g)"
 params.assembler = 'flye'
-params.flye_options = '--meta'
 params.sample_sheet = 'SampleSheet.csv'
 ```
 The command line
