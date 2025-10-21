@@ -8,7 +8,7 @@ There are several processes in Donut Falls meant to provide insight on the quali
 - [Dnaapler](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/evaluation#dnaapler)
 - [fastp/fastplong](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/evaluation#fastpfastplong)
 - [flye](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/evaluation#flye)
-- [gfastats](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/evaluation#gfastats)
+- [gfastats](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/evaluation#gfastats) (only used for raven assemblies)
 - [Mash](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/evaluation#mash)
 - [SeqKit](https://github.com/UPHL-BioNGS/Donut_Falls/wiki/evaluation#seqkit)
 
